@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BETILENE STEVE SYLVANO | Administrateur Réseaux & Services Multimédias</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Inter et JetBrains Mono pour la touche technique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Chargement des icônes Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuration Tailwind pour le mode sombre et les polices -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0B1120',
+                            surface: '#111827',
+                            cyan: '#06B6D4',
+                            violet: '#8B5CF6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {transform: 'translateY(0)'},
+                            '50%': {transform: 'translateY(-6px)'},
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour les effets glassmorphism, barres de défilement et impression */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Arrière-plan subtil avec grille cyber en mode sombre */
+        .dark .cyber-grid {
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Arrière-plan subtil en mode clair */
+        html:not(.dark) .cyber-grid {
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.07) 0%, transparent 40%),
+                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Cartes Glassmorphism */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Cadrage optimal de la photo de profil */
+        .profile-photo {
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        /* Curseur machine à écrire */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+            color: #06B6D4;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Animation d'apparition au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Styles dédiés à l'impression / export PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .glass-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                break-inside: avoid;
+                margin-bottom: 12px !important;
+                padding: 14px !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .print-layout {
+                display: grid !important;
+                grid-template-columns: 32% 66% !important;
+                gap: 2% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .sticky-sidebar {
+                position: static !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-[#0B1120] dark:text-slate-100 cyber-grid min-h-screen font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Notification Toast pour copie rapide -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 dark:bg-slate-800/95 text-white border border-cyan-500/40 shadow-xl shadow-cyan-500/10 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <i class="ph-bold ph-check-circle text-lg"></i>
+        </div>
+        <div>
+            <p id="toast-title" class="text-sm font-semibold">Copié dans le presse-papiers</p>
+            <p id="toast-desc" class="text-xs text-slate-300 font-mono"></p>
+        </div>
+    </div>
+
+    <!-- Barre de navigation supérieure flottante -->
+    <header
+        class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0B1120]/80 backdrop-blur-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Identité rapide -->
+            <div class="flex items-center gap-2.5">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-white font-bold font-mono shadow-lg shadow-cyan-500/20">
+                    BS
+                </div>
+                <span class="font-bold tracking-tight text-sm sm:text-base hidden sm:inline-block">
+                    BETILENE <span class="text-cyan-500">STEVE SYLVANO</span>
+                </span>
+            </div>
+
+            <!-- Liens de navigation rapide (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#profil" class="hover:text-cyan-500 transition-colors">Profil</a>
+                <a href="#experience" class="hover:text-cyan-500 transition-colors">Expérience</a>
+                <a href="#competences" class="hover:text-cyan-500 transition-colors">Compétences</a>
+                <a href="#logiciels" class="hover:text-cyan-500 transition-colors">Logiciels</a>
+                <a href="#formation" class="hover:text-cyan-500 transition-colors">Formation</a>
+            </nav>
+
+            <!-- Boutons d'action : Thème & Impression PDF -->
+            <div class="flex items-center gap-2.5">
+                <button id="theme-toggle" aria-label="Changer de thème"
+                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/60 hover:border-cyan-500/50 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-2 text-xs font-medium">
+                    <i id="theme-icon" class="ph-bold ph-sun text-base text-amber-400"></i>
+                    <span id="theme-text" class="hidden sm:inline">Mode Clair</span>
+                </button>
+
+                <button onclick="window.print()"
+                    class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 active:scale-95">
+                    <i class="ph-bold ph-printer text-base"></i>
+                    <span>Imprimer / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteneur Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start print-layout">
+
+            <!-- COLONNE LATÉRALE (Gauche - 4 colonnes sur desktop) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 sticky-sidebar">
+
+                <!-- Carte d'identité & Photo de profil -->
+                <div
+                    class="glass-card rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl dark:shadow-2xl dark:shadow-black/40 relative overflow-hidden">
+                    <!-- Décoration lumineuse d'arrière-plan -->
+                    <div
+                        class="absolute -top-20 -right-20 w-44 h-44 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-20 -left-20 w-44 h-44 bg-violet-500/15 rounded-full blur-3xl pointer-events-none">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <!-- Badge Disponibilité Stage -->
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Disponible pour un stage de 03 mois</span>
+                        </div>
+
+                        <!-- Photo de profil avec halo cyber-tech -->
+                        <div class="relative group mb-5">
+                            <div
+                                class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-500 to-violet-600 opacity-75 blur-sm group-hover:opacity-100 transition duration-500 animate-pulse-slow">
+                            </div>
+                            <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-white dark:bg-[#0B1120]">
+                                <img src="GEM_PHOTO_6084185D-9D10-488A-A3F4-9C2CA47A9DA2_L0_001_796DA489-3BD3-4CAF-88A2-1FF551492A07_IMG_0953.heic"
+                                    alt="Photo de profil de BETILENE STEVE SYLVANO"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/0B1120/06B6D4?text=BSS';"
+                                    class="w-full h-full rounded-full profile-photo shadow-inner">
+                            </div>
+                            <!-- Petit badge icône réseau sur l'avatar -->
+                            <div class="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 shadow-lg"
+                                title="Administrateur Réseaux & Multimédia">
+                                <i class="ph-bold ph-shield-check text-base"></i>
+                            </div>
+                        </div>
+
+                        <!-- Nom et Titre -->
+                        <h1
+                            class="text-2xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            BETILENE STEVE SYLVANO
+                        </h1>
+                        <p
+                            class="mt-2 text-sm font-semibold bg-gradient-to-r from-cyan-500 to-violet-500 bg-clip-text text-transparent">
+                            Administrateur Réseaux et Services Multimédias
+                        </p>
+
+                        <!-- Effet Machine à écrire dynamique -->
+                        <div class="mt-3 h-6 flex items-center justify-center">
+                            <span id="typewriter"
+                                class="font-mono text-xs text-slate-500 dark:text-slate-400 typing-cursor"></span>
+                        </div>
+
+                        <!-- Coordonnées interactives -->
+                        <div
+                            class="w-full mt-6 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 space-y-3 text-left">
+                            <!-- Téléphones -->
+                            <div
+                                class="group flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/30 transition-all">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div
+                                        class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                        <i class="ph-bold ph-phone-call"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                                            Téléphone</p>
+                                        <p
+                                            class="text-xs font-mono font-medium text-slate-700 dark:text-slate-200 truncate">
+                                            +237 6 58 27 55 45 / 6 53 25 96 99</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('+237 6 58 27 55 45', 'Numéro de téléphone copié')"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors no-print"
+                                    title="Copier le numéro">
+                                    <i class="ph-bold ph-copy"></i>
+                                </button>
+                            </div>
+
+                            <!-- Email -->
+                            <div
+                                class="group flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/30 transition-all">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div
+                                        class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                                        <i class="ph-bold ph-envelope-simple"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                                            Email</p>
+                                        <a href="mailto:betilenestevesylvanostevesylva@gmail.com"
+                                            class="text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:text-cyan-400 block truncate"
+                                            title="betilenestevesylvanostevesylva@gmail.com">
+                                            betilenestevesylvanostevesylva@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                                <button
+                                    onclick="copyText('betilenestevesylvanostevesylva@gmail.com', 'Adresse e-mail copiée')"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-cyan-500/10 transition-colors shrink-0 no-print"
+                                    title="Copier l'email">
+                                    <i class="ph-bold ph-copy"></i>
+                                </button>
+                            </div>
+
+                            <!-- Localisation -->
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-bold ph-map-pin"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                                        Localisation</p>
+                                    <p class="text-xs font-medium text-slate-700 dark:text-slate-200">Douala,
+                                        Logbaba-Plateaux (Cameroun)</p>
+                                </div>
+                            </div>
+
+                            <!-- LinkedIn -->
+                            <div
+                                class="group flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/30 transition-all">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div
+                                        class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                        <i class="ph-bold ph-linkedin-logo"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                                            LinkedIn</p>
+                                        <p class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">Steve
+                                            Sylvano Betilene</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('Steve Sylvano Betilene', 'Profil LinkedIn copié')"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors no-print"
+                                    title="Copier le nom LinkedIn">
+                                    <i class="ph-bold ph-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Langues -->
+                <div
+                    class="glass-card reveal rounded-3xl p-6 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+                            <i class="ph-bold ph-translate text-lg"></i>
+                        </div>
+                        <h2 class="text-base font-bold tracking-tight">Langues</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Français -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Français</span>
+                                <span class="text-cyan-500 font-mono">Courant (100%)</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-1000 ease-out"
+                                    data-width="100%" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Anglais -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                <span class="text-slate-700 dark:text-slate-200">Anglais</span>
+                                <span class="text-violet-500 font-mono">Niveau académique (65%)</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div class="skill-bar h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all duration-1000 ease-out"
+                                    data-width="65%" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Centres d'intérêt -->
+                <div
+                    class="glass-card reveal rounded-3xl p-6 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-lg">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-500 flex items-center justify-center">
+                            <i class="ph-bold ph-sparkle text-lg"></i>
+                        </div>
+                        <h2 class="text-base font-bold tracking-tight">Centres d'intérêt</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-medal text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Judo en compétition</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Discipline, rigueur et esprit
+                                    sportif</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-basketball text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Basket-ball</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Esprit d'équipe et réactivité
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-torii-gate text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Culture japonaise</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Technologie, arts et
+                                    traditions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- COLONNE PRINCIPALE (Droite - 8 colonnes sur desktop) -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- Section 1 : Profil Professionnel -->
+                <section id="profil"
+                    class="glass-card reveal rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-cyan-500 to-violet-600"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+                            <i class="ph-bold ph-user-focus text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight">Profil Professionnel</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">À propos de mon parcours &
+                                objectifs</p>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                        Étudiant en <span class="font-semibold text-slate-900 dark:text-white">Administration des
+                            Réseaux et Multimédia à l'IUT de Colmar</span>, passionné par les infrastructures IT et les
+                        nouvelles technologies. Doté d'un fort sens des responsabilités et d'une grande capacité
+                        d'adaptation, je souhaite mettre mes compétences techniques et mon sérieux au service de votre
+                        équipe dans le cadre d'un <span
+                            class="inline-block px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-semibold">stage
+                            de 03 mois</span>.
+                    </p>
+                </section>
+
+                <!-- Section 2 : Expériences Professionnelles -->
+                <section id="experience"
+                    class="glass-card reveal rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center">
+                                <i class="ph-bold ph-briefcase text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold tracking-tight">Expériences Professionnelles
+                                </h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Missions techniques &
+                                    déploiements</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item -->
+                    <div class="relative pl-6 sm:pl-8 border-l-2 border-cyan-500/40 space-y-4">
+                        <div
+                            class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-500/20">
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                    Stagiaire Administrateur Réseaux
+                                </h3>
+                                <p
+                                    class="text-sm font-semibold text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
+                                    <i class="ph-bold ph-buildings"></i>
+                                    STARTECH ACADEMY
+                                </p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-medium self-start sm:self-center">
+                                <i class="ph-bold ph-calendar-blank text-cyan-500"></i>
+                                02 juillet 2025 – 03 août 2025
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div
+                                class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-3">
+                                <i class="ph-bold ph-network text-cyan-500 text-lg mt-0.5 shrink-0"></i>
+                                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Découpage d'adresses
+                                    IP et routage inter-VLAN</span>
+                            </div>
+                            <div
+                                class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-3">
+                                <i class="ph-bold ph-share-network text-cyan-500 text-lg mt-0.5 shrink-0"></i>
+                                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Mise en place d'un
+                                    réseau LAN avec partage de fichiers</span>
+                            </div>
+                            <div
+                                class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-3">
+                                <i class="ph-bold ph-windows-logo text-violet-500 text-lg mt-0.5 shrink-0"></i>
+                                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Administration
+                                    réseaux sous Windows Server : installation et configuration des services FTP et
+                                    Active Directory</span>
+                            </div>
+                            <div
+                                class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/50 flex items-start gap-3">
+                                <i class="ph-bold ph-linux-logo text-violet-500 text-lg mt-0.5 shrink-0"></i>
+                                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">Administration sous
+                                    Linux : installation et configuration des services DNS, DHCP, FTP et
+                                    messagerie</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3 : Compétences Techniques & Multimédia (Avec filtrage dynamique) -->
+                <section id="competences"
+                    class="glass-card reveal rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+                                <i class="ph-bold ph-cpu text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold tracking-tight">Compétences & Expertises</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Filtrez par domaine
+                                    d'intervention</p>
+                            </div>
+                        </div>
+
+                        <!-- Boutons de filtre interactifs -->
+                        <div class="flex flex-wrap gap-1.5 no-print" id="skill-filters">
+                            <button data-filter="all"
+                                class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-white shadow-md shadow-cyan-500/20 transition-all">
+                                Tout
+                            </button>
+                            <button data-filter="reseaux"
+                                class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-500/20 transition-all">
+                                Réseaux & Sécurité
+                            </button>
+                            <button data-filter="systemes"
+                                class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-500/20 transition-all">
+                                Systèmes & Serveurs
+                            </button>
+                            <button data-filter="multimedia"
+                                class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-violet-500/20 transition-all">
+                                Multimédia & Com'
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grille des cartes de compétences -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="skills-grid">
+                        <!-- Carte 1 : Routage & Commutation -->
+                        <div data-category="reseaux"
+                            class="skill-card p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 hover:border-cyan-500/50 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+                                    <i class="ph-bold ph-git-fork text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Routage & Commutation</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-medium">VLAN</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-medium">OSPF</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 font-mono text-xs font-medium">Spanning
+                                    Tree</span>
+                            </div>
+                        </div>
+
+                        <!-- Carte 2 : Systèmes & Serveurs -->
+                        <div data-category="systemes"
+                            class="skill-card p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 hover:border-cyan-500/50 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center">
+                                    <i class="ph-bold ph-hard-drives text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Systèmes & Serveurs</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 font-mono text-xs font-medium">Linux
+                                    (Ubuntu)</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 font-mono text-xs font-medium">Windows
+                                    Server</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 font-mono text-xs font-medium">Active
+                                    Directory</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-300 font-mono text-xs font-medium">DNS
+                                    / DHCP</span>
+                            </div>
+                        </div>
+
+                        <!-- Carte 3 : Sécurité & ToIP -->
+                        <div data-category="reseaux"
+                            class="skill-card p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 hover:border-cyan-500/50 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                                    <i class="ph-bold ph-firewall text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Sécurité & ToIP</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs font-medium">Pare-feu
+                                    pfSense</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs font-medium">ToIP
+                                    (Asterisk)</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-mono text-xs font-medium">Protocole
+                                    SIP</span>
+                            </div>
+                        </div>
+
+                        <!-- Carte 4 : Supervision & Messagerie -->
+                        <div data-category="systemes"
+                            class="skill-card p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60 hover:border-cyan-500/50 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                                    <i class="ph-bold ph-activity text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Supervision & Messagerie
+                                </h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-300 font-mono text-xs font-medium">Monitoring
+                                    Zabbix</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-300 font-mono text-xs font-medium">Analyse
+                                    Wireshark</span>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-300 font-mono text-xs font-medium">Serveur
+                                    iRedMail</span>
+                            </div>
+                        </div>
+
+                        <!-- Carte 5 : Communication & Marketing Digital (Span 2 colonnes sur desktop) -->
+                        <div data-category="multimedia"
+                            class="skill-card md:col-span-2 p-5 rounded-2xl bg-gradient-to-r from-violet-500/5 to-fuchsia-500/5 dark:from-violet-500/10 dark:to-fuchsia-500/10 border border-violet-500/20 hover:border-violet-500/50 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-violet-500/20 text-violet-500 flex items-center justify-center">
+                                    <i class="ph-bold ph-megaphone text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-slate-900 dark:text-white">Communication &
+                                        Stratégie Multimédia</h3>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Compétences transversales
+                                        web & marketing</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3">
+                                <div
+                                    class="flex items-center gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-violet-500/20">
+                                    <i class="ph-bold ph-article text-violet-500"></i>
+                                    <span class="text-xs font-medium">Rédaction de contenu web</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-violet-500/20">
+                                    <i class="ph-bold ph-video-camera text-violet-500"></i>
+                                    <span class="text-xs font-medium">Création de contenu web</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-2 p-2.5 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-violet-500/20">
+                                    <i class="ph-bold ph-chart-line-up text-violet-500"></i>
+                                    <span class="text-xs font-medium">Stratégies de marketing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4 : Logiciels & Outils -->
+                <section id="logiciels"
+                    class="glass-card reveal rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center">
+                            <i class="ph-bold ph-app-window text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight">Logiciels & Environnements</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Virtualisation, conteneurs,
+                                création & bureautique</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Virtualisation & Conteneurs -->
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60">
+                            <div
+                                class="flex items-center gap-2 text-cyan-500 font-bold text-xs uppercase tracking-wider mb-3">
+                                <i class="ph-bold ph-cube text-base"></i>
+                                <span>Infra & Cloud</span>
+                            </div>
+                            <ul class="space-y-2.5">
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>VMware / VirtualBox</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-500 font-mono text-[10px]">Avancé</span>
+                                </li>
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>Docker (Conteneurs)</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-500 font-mono text-[10px]">Maîtrisé</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Création Multimédia -->
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60">
+                            <div
+                                class="flex items-center gap-2 text-violet-500 font-bold text-xs uppercase tracking-wider mb-3">
+                                <i class="ph-bold ph-paint-brush text-base"></i>
+                                <span>Multimédia</span>
+                            </div>
+                            <ul class="space-y-2.5">
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>Adobe Photoshop</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-400 font-mono text-[10px]">Design</span>
+                                </li>
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>Canva</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-400 font-mono text-[10px]">Visuels</span>
+                                </li>
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>CapCut</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-400 font-mono text-[10px]">Montage</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Suite Bureautique -->
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-700/60">
+                            <div
+                                class="flex items-center gap-2 text-blue-500 font-bold text-xs uppercase tracking-wider mb-3">
+                                <i class="ph-bold ph-file-doc text-base"></i>
+                                <span>Bureautique</span>
+                            </div>
+                            <ul class="space-y-2.5">
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>Microsoft Word</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-mono text-[10px]">Rédaction</span>
+                                </li>
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>Microsoft Excel</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-mono text-[10px]">Analyse</span>
+                                </li>
+                                <li class="flex items-center justify-between text-xs font-medium">
+                                    <span>PowerPoint</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-mono text-[10px]">Présentation</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5 : Formation Académique -->
+                <section id="formation"
+                    class="glass-card reveal rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-[#111827]/85 border border-slate-200/80 dark:border-slate-800/80 shadow-xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+                            <i class="ph-bold ph-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight">Formation Académique</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Diplômes & cursus
+                                universitaire</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 relative pl-6 sm:pl-8 border-l-2 border-violet-500/40">
+                        <!-- Formation actuelle IUT Colmar -->
+                        <div class="relative">
+                            <div
+                                class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-500/20">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                                    Études en Administration des Réseaux et Multimédia
+                                </h3>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold self-start">
+                                    En cours
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">IUT de Colmar</p>
+                        </div>
+
+                        <!-- BTS 2026 -->
+                        <div class="relative">
+                            <div
+                                class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                                    BTS en Réseaux et Télécoms (Option Réseaux et Sécurité)
+                                </h3>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400 font-mono text-xs font-bold self-start">
+                                    2026
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">IUG (Institut
+                                Universitaire du Golfe de Guinée)</p>
+                        </div>
+
+                        <!-- Baccalauréat 2023 -->
+                        <div class="relative">
+                            <div
+                                class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-500/20">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                                    Baccalauréat Scientifique (Série D)
+                                </h3>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold self-start">
+                                    2023
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Institut Polyvalent
+                                Bilingue Les Pintades</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Pied de page -->
+        <footer
+            class="mt-12 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+            <p>© <span id="year"></span> BETILENE STEVE SYLVANO — Tous droits réservés.</p>
+            <p class="font-mono text-[11px]">Administrateur Réseaux & Services Multimédias • Stage de 03 mois</p>
+        </footer>
+    </main>
+
+    <!-- Scripts Interactifs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Année dynamique dans le footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Effet Machine à écrire (Typewriter)
+            const specialties = [
+                "Infrastructures Réseaux & Sécurité",
+                "Linux & Windows Server",
+                "Virtualisation & Conteneurs Docker",
+                "Création & Services Multimédias",
+                "Supervision Zabbix & ToIP Asterisk"
+            ];
+            let specIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typewriterEl = document.getElementById('typewriter');
+
+            function typeEffect() {
+                const currentText = specialties[specIndex];
+                if (isDeleting) {
+                    typewriterEl.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typewriterEl.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 35 : 65;
+
+                if (!isDeleting && charIndex === currentText.length) {
+                    typeSpeed = 2000; // Pause à la fin du mot
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    specIndex = (specIndex + 1) % specialties.length;
+                    typeSpeed = 400;
+                }
+
+                setTimeout(typeEffect, typeSpeed);
+            }
+            typeEffect();
+
+            // 3. Bascule Mode Sombre / Mode Clair
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            const htmlEl = document.documentElement;
+
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                if (isDark) {
+                    themeIcon.className = 'ph-bold ph-sun text-base text-amber-400';
+                    themeText.textContent = 'Mode Clair';
+                } else {
+                    themeIcon.className = 'ph-bold ph-moon text-base text-slate-700';
+                    themeText.textContent = 'Mode Sombre';
+                }
+            });
+
+            // 4. Filtrage interactif des compétences
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Mise à jour de l'état actif des boutons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-cyan-500', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+                        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                    });
+                    btn.classList.add('active', 'bg-cyan-500', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 20);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 200);
+                        }
+                    });
+                });
+            });
+
+            // 5. Animation au défilement (IntersectionObserver) & Barres de langues
+            const observerOptions = {
+                threshold: 0.12
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Animer les barres de progression à l'intérieur
+                        const bars = entry.target.querySelectorAll('.skill-bar');
+                        bars.forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        // 6. Fonction de copie dans le presse-papiers avec notification Toast
+        let toastTimeout;
+        function copyText(text, title) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(title, text);
+            } catch (err) {
+                console.error('Erreur lors de la copie :', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
